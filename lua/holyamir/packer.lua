@@ -180,52 +180,37 @@ return require('packer').startup(function(use)
     -- ALSO YOU HAVE TO AUTHENTICATE COPILOT OR SET THE API KEY
     use {
         'yetone/avante.nvim',
+        opt = true,
         branch = 'main',
         run = 'make BUILD_FROM_SOURCE=true',
-        opts = {
-            provider = "copilot",
-            providers = {
-                copilot = {
-                    enabled = true,
-                    model = "copilot/claude-sonnet-4",
-                    keymaps = {
-                        accept = "<C-l>",
-                        next = "<C-n>",
-                        prev = "<C-p>",
-                        dismiss = "<C-e>",
-                    },
-                },
-            }
-        },
+        cmd = { "AvanteAsk", "AvanteToggle", "AvanteEdit", "AvanteChat" }, -- only load on these commands
         config = function()
             require('avante').setup({
-                input = {
-                    provider = "dressing",
-                    provider_opts = {
-                        title = "Avante Input",
-                    }
+                provider = "copilot",
+                providers = {
+                    copilot = {
+                        model = "copilot/claude-sonnet-4",
+                    },
                 },
-                -- Disable the sidebar completely
                 behaviour = {
-                    auto_suggestions = false,
+                    auto_suggestions = false, -- keep this false or it'll run on every buffer
                     auto_set_highlight_group = true,
-                    auto_set_keymaps = true,
-                    auto_apply_diff_after_generation = false,
+                    auto_set_keymaps = false,
+                    auto_apply_diff_after_generation = true,
                     support_paste_from_clipboard = false,
                 },
                 windows = {
-                    position = "right", -- or "left"
+                    position = "right",
                     width = 30,
                     sidebar_header = {
                         align = "center",
                         rounded = true,
                     },
-                    sidebar = false,
-                },
-                panel = {
-                    enabled = false,
                 },
             })
+
+            local copilot = require('avante.providers.copilot')
+            copilot.refresh_token = function() end
         end
     }
 

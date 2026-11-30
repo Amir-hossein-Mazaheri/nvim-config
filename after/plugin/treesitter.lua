@@ -1,6 +1,6 @@
 require 'nvim-treesitter.configs'.setup {
     -- A list of parser names, or "all" (the five listed parsers should always be installed)
-    ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "javascript", "typescript", "rust", "go", "cpp", "java", "html", "css", "http" },
+    ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "javascript", "typescript", "rust", "go", "cpp", "java", "html", "css", "http", "sql" },
 
     sync_install = false,
 
@@ -20,12 +20,12 @@ require 'nvim-treesitter.configs'.setup {
         enable = true,
     },
 
-    autotag = {
-        enable = true,
-        enable_rename = true,
-        enable_close = true,
-        enable_close_on_slash = true,
-    },
+    -- autotag = {
+    --     enable = true,
+    --     enable_rename = true,
+    --     enable_close = true,
+    --     enable_close_on_slash = true,
+    -- },
 
     context_commentstring = {
         config = {
