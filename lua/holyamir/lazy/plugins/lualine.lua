@@ -10,7 +10,7 @@ return {
     opts = {
         options = {
             icons_enabled = true,
-            theme = "catppuccin",
+            theme = "everforest",
 
             section_separators = {
                 left = "",
