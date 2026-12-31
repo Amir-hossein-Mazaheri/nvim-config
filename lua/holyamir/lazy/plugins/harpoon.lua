@@ -9,7 +9,14 @@ return {
             function()
                 require("harpoon"):list():add()
             end,
-            desc = "Add file to harpoon list"
+            desc = "Add file to the end of harpoon list"
+        },
+        {
+            "<leader>A",
+            function()
+                require("harpoon"):list():prepend()
+            end,
+            desc = "Add file to the beggining of harpoon list"
         },
         {
             "<C-e>",
